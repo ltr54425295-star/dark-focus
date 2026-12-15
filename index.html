@@ -1,238 +1,238 @@
+
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Dark Focus</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #000000;
-            --surface: #121212;
-            --surface-hover: #1e1e1e;
-            --primary: #bb86fc;
-            --secondary: #03dac6;
-            --text: #ffffff;
-            --text-muted: #888888;
-            --danger: #cf6679;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-        
-        body { 
-            background-color: var(--bg); color: var(--text); 
-            font-family: 'Inter', sans-serif; height: 100vh; 
-            display: flex; flex-direction: column; overflow: hidden;
-        }
-
-        /* Шапка */
-        header {
-            padding: 20px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--surface);
-        }
-        .logo { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
-        .logo span { color: var(--primary); }
-
-        /* Основной контент */
-        .content { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
-
-        /* Блок Таймера */
-        .timer-card {
-            background: var(--surface); border-radius: 16px; padding: 30px 20px;
-            text-align: center; border: 1px solid #222;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .timer-display { font-size: 64px; font-weight: 800; margin-bottom: 20px; font-variant-numeric: tabular-nums; }
-        .timer-controls { display: flex; justify-content: center; gap: 15px; }
-        .btn-timer {
-            background: var(--primary); color: #000; border: none; 
-            padding: 12px 24px; border-radius: 30px; font-weight: 800; font-size: 16px;
-            cursor: pointer; transition: 0.2s;
-        }
-        .btn-timer:active { transform: scale(0.95); }
-        .btn-timer.reset { background: var(--surface-hover); color: var(--text); }
-
-        /* Блок Задач */
-        .tasks-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .tasks-header h2 { font-size: 18px; font-weight: 600; }
-        .task-count { font-size: 12px; background: var(--surface-hover); padding: 4px 10px; border-radius: 20px; color: var(--text-muted); }
-        
-        .add-task-form { display: flex; gap: 10px; margin-bottom: 15px; }
-        .add-task-form input {
-            flex: 1; background: var(--surface); border: 1px solid #333;
-            padding: 15px; border-radius: 12px; color: var(--text); font-size: 16px; outline: none;
-        }
-        .add-task-form input:focus { border-color: var(--primary); }
-        .add-task-form button {
-            background: var(--primary); color: #000; border: none; width: 54px;
-            border-radius: 12px; font-size: 24px; font-weight: bold; cursor: pointer;
-        }
-
-        .task-list { display: flex; flex-direction: column; gap: 10px; }
-        .task-item {
-            background: var(--surface); padding: 15px; border-radius: 12px;
-            display: flex; justify-content: space-between; align-items: center;
-            border-left: 4px solid var(--primary); animation: slideIn 0.3s ease;
-        }
-        .task-item.completed { border-left-color: var(--secondary); opacity: 0.6; }
-        .task-item.completed .task-text { text-decoration: line-through; color: var(--text-muted); }
-        
-        .task-text { font-size: 16px; flex: 1; margin-right: 15px; word-break: break-word; }
-        .task-actions { display: flex; gap: 10px; }
-        .task-actions button { background: none; border: none; font-size: 20px; cursor: pointer; }
-        .btn-check { color: var(--secondary); }
-        .btn-delete { color: var(--danger); }
-
-        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101b">
+<title>VYORA — Your Future</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:22px;background:#10101b;color:#fff;font-family:Arial,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:28px;font-weight:800;letter-spacing:3px;color:#a78bfa}
+select,input,button{font-size:16px;border-radius:12px;padding:13px}
+select,input{background:#29263a;color:white;border:1px solid #49445e}
+main{max-width:620px;margin:55px auto}
+h1{font-size:34px}
+.card{background:#211f30;padding:20px;border-radius:18px;margin:20px 0}
+input[type=text]{width:100%;margin:12px 0}
+button{background:#8b5cf6;color:white;border:0;width:100%;font-weight:bold;cursor:pointer}
+.muted{color:#aaa;line-height:1.5}
+.progress{height:10px;background:#39364e;border-radius:10px;overflow:hidden}
+.bar{height:100%;width:0;background:#a78bfa;transition:width .2s}
+.task{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #39364e}
+.task input{width:20px;height:20px;margin:0;accent-color:#a78bfa}
+.task span{flex:1}
+.small{font-size:12px;color:#888}
+[dir=rtl] .task{flex-direction:row-reverse}
+[dir=rtl] header{flex-direction:row-reverse}
+</style>
 </head>
 <body>
+<header>
+<div class="logo">VYORA</div>
+<select id="language" aria-label="Language">
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="zh">中文</option>
+<option value="hi">हिन्दी</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="pt">Português</option>
+<option value="ru">Русский</option>
+<option value="de">Deutsch</option>
+<option value="ja">日本語</option>
+</select>
+</header>
 
-    <header>
-        <div class="logo">DARK<span>FOCUS</span></div>
-        <div style="font-size: 12px; color: var(--text-muted);" id="date-display"></div>
-    </header>
+<main>
+<h1 id="heading">Your goal. Your journey.</h1>
+<p class="muted" id="subtitle">Turn your dreams into real actions.</p>
 
-    <div class="content">
-        <!-- Таймер -->
-        <div class="timer-card">
-            <div class="timer-display" id="timer">25:00</div>
-            <div class="timer-controls">
-                <button class="btn-timer" id="start-btn" onclick="toggleTimer()">СТАРТ</button>
-                <button class="btn-timer reset" onclick="resetTimer()">СБРОС</button>
-            </div>
-        </div>
+<section class="card">
+<h3 id="createTitle">Create your goal</h3>
+<input type="text" id="goalInput" placeholder="What do you want to achieve?">
+<button id="createButton">Create my plan</button>
+</section>
 
-        <!-- Задачи -->
-        <div>
-            <div class="tasks-header">
-                <h2>Задачи на сегодня</h2>
-                <div class="task-count" id="task-count">0</div>
-            </div>
-            
-            <div class="add-task-form">
-                <input type="text" id="task-input" placeholder="Новая задача..." onkeyup="if(event.key==='Enter') addTask()">
-                <button onclick="addTask()">+</button>
-            </div>
+<section class="card">
+<h3 id="goalTitle">My goal</h3>
+<p id="goalName" class="muted">No goal yet</p>
+<p id="progressText">Progress: 0%</p>
+<div class="progress"><div class="bar" id="progressBar"></div></div>
+<div id="taskList"></div>
+</section>
 
-            <div class="task-list" id="task-list">
-                <!-- Задачи рендерятся здесь -->
-            </div>
-        </div>
-    </div>
+<p class="small">YOUR GOALS. YOUR FUTURE. YOUR POWER.</p>
+</main>
 
-    <script>
-        const tg = window.Telegram.WebApp;
-        tg.ready(); tg.expand();
+<script>
+const translations = {
+en:{
+heading:"Your goal. Your journey.",subtitle:"Turn your dreams into real actions.",
+create:"Create your goal",placeholder:"What do you want to achieve?",
+button:"Create my plan",goal:"My goal",empty:"No goal yet",
+progress:"Progress",tasks:["Define your first step","Set aside time to work","Take your first action","Review your results"]
+},
+ru:{
+heading:"Твоя цель. Твой путь.",subtitle:"Преврати мечту в реальные действия.",
+create:"Создай свою цель",placeholder:"Чего ты хочешь достичь?",
+button:"Создать план",goal:"Моя цель",empty:"Цели пока нет",
+progress:"Прогресс",tasks:["Определи первый шаг","Выдели время для работы","Сделай первое действие","Проверь результат"]
+},
+es:{
+heading:"Tu meta. Tu camino.",subtitle:"Convierte tus sueños en acciones.",
+create:"Crea tu objetivo",placeholder:"¿Qué quieres lograr?",
+button:"Crear mi plan",goal:"Mi objetivo",empty:"Aún no hay objetivos",
+progress:"Progreso",tasks:["Define tu primer paso","Reserva tiempo para trabajar","Realiza tu primera acción","Revisa tus resultados"]
+},
+zh:{
+heading:"你的目标，你的道路。",subtitle:"把梦想变成实际行动。",
+create:"创建你的目标",placeholder:"你想实现什么？",
+button:"创建我的计划",goal:"我的目标",empty:"还没有目标",
+progress:"进度",tasks:["确定第一步","安排工作时间","采取第一个行动","检查结果"]
+},
+hi:{
+heading:"आपका लक्ष्य, आपका रास्ता।",subtitle:"सपनों को वास्तविक कार्यों में बदलें।",
+create:"अपना लक्ष्य बनाएं",placeholder:"आप क्या हासिल करना चाहते हैं?",
+button:"मेरी योजना बनाएं",goal:"मेरा लक्ष्य",empty:"अभी कोई लक्ष्य नहीं",
+progress:"प्रगति",tasks:["पहला कदम तय करें","काम के लिए समय निकालें","पहली कार्रवाई करें","परिणाम देखें"]
+},
+ar:{
+heading:"هدفك. طريقك.",subtitle:"حوّل أحلامك إلى خطوات عملية.",
+create:"أنشئ هدفك",placeholder:"ماذا تريد أن تحقق؟",
+button:"أنشئ خطتي",goal:"هدفي",empty:"لا يوجد هدف بعد",
+progress:"التقدم",tasks:["حدد خطوتك الأولى","خصص وقتًا للعمل","اتخذ خطوتك الأولى","راجع نتائجك"]
+},
+fr:{
+heading:"Ton objectif. Ton chemin.",subtitle:"Transforme tes rêves en actions.",
+create:"Crée ton objectif",placeholder:"Que veux-tu accomplir ?",
+button:"Créer mon plan",goal:"Mon objectif",empty:"Aucun objectif pour le moment",
+progress:"Progression",tasks:["Définis ta première étape","Réserve du temps pour travailler","Passe à l'action","Vérifie tes résultats"]
+},
+pt:{
+heading:"Seu objetivo. Seu caminho.",subtitle:"Transforme seus sonhos em ações.",
+create:"Crie seu objetivo",placeholder:"O que você quer alcançar?",
+button:"Criar meu plano",goal:"Meu objetivo",empty:"Nenhum objetivo ainda",
+progress:"Progresso",tasks:["Defina seu primeiro passo","Reserve tempo para trabalhar","Dê sua primeira ação","Revise seus resultados"]
+},
+de:{
+heading:"Dein Ziel. Dein Weg.",subtitle:"Verwandle deine Träume in echte Schritte.",
+create:"Erstelle dein Ziel",placeholder:"Was möchtest du erreichen?",
+button:"Meinen Plan erstellen",goal:"Mein Ziel",empty:"Noch kein Ziel vorhanden",
+progress:"Fortschritt",tasks:["Lege deinen ersten Schritt fest","Plane Zeit zum Arbeiten ein","Mach den ersten Schritt","Überprüfe deine Ergebnisse"]
+},
+ja:{
+heading:"あなたの目標、あなたの道。",subtitle:"夢を実際の行動に変えよう。",
+create:"目標を作成",placeholder:"何を達成したいですか？",
+button:"計画を作成",goal:"私の目標",empty:"目標はまだありません",
+progress:"進捗",tasks:["最初のステップを決める","取り組む時間を確保する","最初の行動を起こす","結果を確認する"]
+}
+};
 
-        // --- ДАТА ---
-        const dateOptions = { weekday: 'short', day: 'numeric', month: 'short' };
-        document.getElementById('date-display').innerText = new Date().toLocaleDateString('ru-RU', dateOptions).toUpperCase();
+const storageKey = "vyora_app_data";
+let appData = {goal:"",tasks:[]};
 
-        // --- ТАЙМЕР ПОМОДОРО ---
-        let timeLeft = 25 * 60;
-        let timerInterval = null;
-        let isRunning = false;
+try {
+const saved = localStorage.getItem(storageKey);
+if(saved) appData = JSON.parse(saved);
+} catch(error) {
+console.log("Could not load saved data.");
+}
 
-        function updateTimerDisplay() {
-            const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
-            const seconds = (timeLeft % 60).toString().padStart(2, '0');
-            document.getElementById('timer').innerText = `${minutes}:${seconds}`;
-        }
+const elements = {
+language:document.getElementById("language"),
+heading:document.getElementById("heading"),
+subtitle:document.getElementById("subtitle"),
+createTitle:document.getElementById("createTitle"),
+goalInput:document.getElementById("goalInput"),
+createButton:document.getElementById("createButton"),
+goalTitle:document.getElementById("goalTitle"),
+goalName:document.getElementById("goalName"),
+progressText:document.getElementById("progressText"),
+progressBar:document.getElementById("progressBar"),
+taskList:document.getElementById("taskList")
+};
 
-        function toggleTimer() {
-            const btn = document.getElementById('start-btn');
-            if (isRunning) {
-                clearInterval(timerInterval);
-                btn.innerText = 'СТАРТ';
-                btn.style.background = 'var(--primary)';
-            } else {
-                timerInterval = setInterval(() => {
-                    if (timeLeft > 0) {
-                        timeLeft--;
-                        updateTimerDisplay();
-                    } else {
-                        clearInterval(timerInterval);
-                        isRunning = false;
-                        btn.innerText = 'СТАРТ';
-                        btn.style.background = 'var(--primary)';
-                        tg.showAlert("Время вышло! Пора отдохнуть.");
-                    }
-                }, 1000);
-                btn.innerText = 'ПАУЗА';
-                btn.style.background = 'var(--danger)';
-            }
-            isRunning = !isRunning;
-        }
+function saveData(){
+localStorage.setItem(storageKey,JSON.stringify(appData));
+}
 
-        function resetTimer() {
-            clearInterval(timerInterval);
-            isRunning = false;
-            timeLeft = 25 * 60;
-            updateTimerDisplay();
-            const btn = document.getElementById('start-btn');
-            btn.innerText = 'СТАРТ';
-            btn.style.background = 'var(--primary)';
-        }
+function createGoal(){
+const goal = elements.goalInput.value.trim();
+if(!goal){
+elements.goalInput.focus();
+return;
+}
+const language = translations[elements.language.value];
+appData = {
+goal:goal,
+tasks:language.tasks.map(name=>({name:name,done:false}))
+};
+elements.goalInput.value="";
+saveData();
+render();
+}
 
-        // --- СИСТЕМА ЗАДАЧ ---
-        let tasks = JSON.parse(localStorage.getItem('darkFocusTasks')) || [];
+function toggleTask(index){
+appData.tasks[index].done=!appData.tasks[index].done;
+saveData();
+render();
+}
 
-        function renderTasks() {
-            const list = document.getElementById('task-list');
-            const countEl = document.getElementById('task-count');
-            list.innerHTML = '';
-            
-            let completedCount = 0;
+function render(){
+const language = translations[elements.language.value];
+elements.goalName.textContent=appData.goal||language.empty;
 
-            tasks.forEach((task, index) => {
-                if (task.completed) completedCount++;
+const completed=appData.tasks.filter(task=>task.done).length;
+const percentage=appData.tasks.length
+?Math.round(completed/appData.tasks.length*100):0;
 
-                const div = document.createElement('div');
-                div.className = `task-item ${task.completed ? 'completed' : ''}`;
-                div.innerHTML = `
-                    <div class="task-text">${task.text}</div>
-                    <div class="task-actions">
-                        <button class="btn-check" onclick="toggleTask(${index})">✓</button>
-                        <button class="btn-delete" onclick="deleteTask(${index})">✕</button>
-                    </div>
-                `;
-                list.appendChild(div);
-            });
+elements.progressText.textContent=language.progress+": "+percentage+"%";
+elements.progressBar.style.width=percentage+"%";
 
-            countEl.innerText = `${completedCount} / ${tasks.length}`;
-        }
+elements.taskList.innerHTML="";
 
-        function addTask() {
-            const input = document.getElementById('task-input');
-            const text = input.value.trim();
-            if (text) {
-                tasks.unshift({ text: text, completed: false });
-                input.value = '';
-                saveAndRender();
-            }
-        }
+appData.tasks.forEach((task,index)=>{
+const label=document.createElement("label");
+label.className="task";
 
-        function toggleTask(index) {
-            tasks[index].completed = !tasks[index].completed;
-            saveAndRender();
-        }
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.checked=task.done;
+checkbox.addEventListener("change",()=>toggleTask(index));
 
-        function deleteTask(index) {
-            tasks.splice(index, 1);
-            saveAndRender();
-        }
+const text=document.createElement("span");
+text.textContent=task.name;
 
-        function saveAndRender() {
-            localStorage.setItem('darkFocusTasks', JSON.stringify(tasks));
-            renderTasks();
-        }
+label.appendChild(checkbox);
+label.appendChild(text);
+elements.taskList.appendChild(label);
+});
+}
 
-        // Инициализация
-        updateTimerDisplay();
-        renderTasks();
-    </script>
+function setLanguage(){
+const languageCode=elements.language.value;
+const language=translations[languageCode];
+
+document.documentElement.lang=languageCode;
+document.documentElement.dir=languageCode==="ar"?"rtl":"ltr";
+
+elements.heading.textContent=language.heading;
+elements.subtitle.textContent=language.subtitle;
+elements.createTitle.textContent=language.create;
+elements.goalInput.placeholder=language.placeholder;
+elements.createButton.textContent=language.button;
+elements.goalTitle.textContent=language.goal;
+
+render();
+}
+
+elements.language.addEventListener("change",setLanguage);
+elements.createButton.addEventListener("click",createGoal);
+
+setLanguage();
+</script>
 </body>
 </html>
